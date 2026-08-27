@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Miss Us! ☕</title>
+    <style>
+        /* Pastel background and layout */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFF0F5 0%, #E6E6FA 100%);
+            color: #5A5A5A;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Pastel Card Container */
+        .card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(230, 230, 250, 0.6);
+            padding: 40px 30px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            border: 2px solid #FFF5EE;
+        }
+
+        /* Decorative Header Icon */
+        .icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            color: #6C5B7B;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        p {
+            color: #777;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Highlight box for details */
+        .details {
+            background-color: #F0FFF0;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+            border-left: 5px solid #A8E6CF;
+        }
+
+        .details p {
+            margin: 8px 0;
+            font-size: 1rem;
+            color: #555;
+        }
+
+        /* Date Picker Styling */
+        .date-picker-container {
+            margin: 20px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #6C5B7B;
+        }
+
+        input[type="date"] {
+            padding: 10px 15px;
+            border: 2px solid #E6E6FA;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #5A5A5A;
+            outline: none;
+            background-color: #FAFAFA;
+            font-family: inherit;
+        }
+
+        /* Pastel RSVP Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 130px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .btn-yes {
+            background-color: #FFB7B2;
+            color: white;
+        }
+
+        .btn-yes:hover {
+            background-color: #FFAAA6;
+            transform: translateY(-2px);
+        }
+
+        .btn-no {
+            background-color: #E2F0CB;
+            color: #6C5B7B;
+        }
+
+        .btn-no:hover {
+            background-color: #D4EDDA;
+            transform: translateY(-2px);
+        }
+
+        /* Response Message Area */
+        #response-message {
+            margin-top: 25px;
+            font-weight: bold;
+            font-size: 1.15rem;
+            min-height: 30px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="icon">☕✨</div>
+        <h1>Can I ask we hangout like we used to?</h1>
+        <p>I miss going on coffee shop dates with you :( Can I be your coffee shop date again?</p>
+        
+        <div class="details">
+            <p><strong>What:</strong> A cozy dinner date 🍽️</p>
+            <p><strong>Where:</strong> Your favorite spot, or somewhere new.</p>
+        </div>
+
+        <!-- Date Picker Field -->
+        <div class="date-picker-container">
+            <label for="meet-date">Pick a day you are free:</label>
+            <input type="date" id="meet-date" required>
+        </div>
+
+        <p>Are you free to go out?</p>
+
+        <div class="btn-group">
+            <button class="btn btn-yes" onclick="sayYes()">I'm down! 💕</button>
+            <button class="btn btn-no" id="no-button" onclick="sayNo()">Next time 🌸</button>
+        </div>
+
+        <div id="response-message"></div>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+
+        function sayYes() {
+            const message = document.getElementById('response-message');
+            const noBtn = document.getElementById('no-button');
+            const dateInput = document.getElementById('meet-date').value;
+            
+            if (!dateInput) {
+                message.style.color = '#f56565';
+                message.innerHTML = "Please select a calendar date first! 😊";
+                return;
+            }
+
+            message.style.color = '#6C5B7B';
+            message.innerHTML = "I can't wait to see you &lt;3<br><span style='font-size:0.95rem; font-weight:normal; color:#777;'>Opening Google Calendar to save our date...</span>";
+            
+            // Reset the "Next time" button styles
+            noBtn.style.transform = "scale(1)";
+            noBtn.innerHTML = "Next time 🌸";
+            noClickCount = 0;
+
+            // Format date for Google Calendar link (YYYYMMDD)
+            const formattedDate = dateInput.replace(/-/g, '');
+            
+            // Generate the Google Calendar invitation URL
+            const calendarTitle = encodeURIComponent("Dinner & Catch Up!");
+            const calendarDetails = encodeURIComponent("Catching up over a lovely dinner date.");
+            const guestEmail = "diolatasuzane@gmail.com";
+            
+            // Sets a default 2-hour window on the chosen date (e.g., 6:00 PM to 8:00 PM)
+            const googleCalendarUrl = `https://google.com{calendarTitle}&dates=${formattedDate}T180000/${formattedDate}T200000&details=${calendarDetails}&add=${guestEmail}`;
+            
+            // Open the calendar event creation tab after a brief moment
+            setTimeout(() => {
+                window.open(googleCalendarUrl, '_blank');
+            }, 1500);
+        }
+
+        function sayNo() {
+            const message = document.getElementById('response-message');
+            const noBtn = document.getElementById('no-button');
+            
+            message.style.color = '#777';
+            message.innerHTML = "Are you sure :(";
+            
+            noClickCount++;
+            if (noClickCount === 1) {
+                noBtn.innerHTML = "Sure? 🥺";
+                noBtn.style.transform = "scale(0.85)";
+            } else if (noClickCount === 2) {
+                noBtn.innerHTML = "Really? 💔";
+                noBtn.style.transform = "scale(0.7)";
+            } else if (noClickCount >= 3) {
+                noBtn.innerHTML = "Nu-uh ⛔";
+                noBtn.style.transform = "scale(0.5)";
+            }
+        }
+    </script>
+
+</body>
+</html>
